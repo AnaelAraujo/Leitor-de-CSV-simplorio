@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Painel de produtos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Painel de produtos, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15v-3m4 3V8m4 7v-5m4 5V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">lume<span>.</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-product">Painel de produtos</span>
+      </a>
+      <div class="local-badge">
+        <span class="privacy-dot"></span>
+        Arquivo processado neste computador
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="intro-row" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">SEU CATÁLOGO, DE UM JEITO MAIS CLARO</p>
+          <h1 id="page-title">Visão simples.<br><span>Decisões melhores.</span></h1>
+          <p class="intro-copy">Importe um CSV para explorar seus produtos, encontrar informações e acompanhar os números que importam.</p>
+        </div>
+        <button class="button button-primary intro-import" id="choose-file" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5"/></svg>
+          <span id="choose-file-label">Importar arquivo CSV</span>
+        </button>
+        <input id="file-input" class="visually-hidden" type="file" accept=".csv,text/csv,text/plain">
+      </section>
+
+      <section class="upload-card" id="upload-card" aria-label="Importar arquivo">
+        <div class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="upload-copy">
+          <h2>Comece com um arquivo</h2>
+          <p>Arraste seu CSV para cá ou <button class="text-button" id="drop-choose-file" type="button">escolha no computador</button>.</p>
+          <span class="microcopy">Compatível com arquivos separados por vírgula, ponto e vírgula ou tabulação.</span>
+        </div>
+        <span class="file-type-pill">.CSV</span>
+      </section>
+
+      <section class="empty-note" id="empty-note">
+        <div class="steps-icon" aria-hidden="true">✳</div>
+        <div>
+          <strong>Um espaço de trabalho só seu</strong>
+          <p>Seus dados não são enviados para um servidor. Quando carregar o arquivo, você poderá filtrar as colunas e baixar uma nova planilha com os resultados.</p>
+        </div>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard" aria-label="Dashboard de dados">
+        <div class="dataset-banner">
+          <span class="dataset-file-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h6.2L18 8.6v11.65H7a2 2 0 0 1-2-2V5.75a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 4v5h5M8 13h7M8 16h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <div class="dataset-name-wrap">
+            <span class="dataset-label">ARQUIVO ATUAL</span>
+            <strong id="file-name">—</strong>
+          </div>
+          <span class="dataset-separator"></span>
+          <span class="dataset-detail" id="dataset-detail">—</span>
+          <button class="button button-quiet button-small" id="replace-file" type="button">Trocar arquivo</button>
+        </div>
+
+        <section class="product-focus" aria-labelledby="product-focus-title">
+          <div class="product-focus-copy">
+            <p class="eyebrow">ACOMPANHAMENTO DE VENDAS</p>
+            <h2 id="product-focus-title">Resumo por produto</h2>
+            <p>Selecione um SKU para ver quantidade vendida, venda bruta e lucro.</p>
+          </div>
+          <div class="product-focus-controls">
+            <label for="product-select">Produto / SKU</label>
+            <select id="product-select" aria-label="Filtrar dashboard por produto ou SKU"></select>
+            <button class="button button-primary" id="store-product" type="button">Guardar este resumo</button>
+          </div>
+          <p class="product-focus-status" id="product-focus-status" aria-live="polite"></p>
+        </section>
+
+        <div class="metrics-grid" id="metrics-grid" aria-live="polite"></div>
+
+        <section class="panel saved-panel" aria-labelledby="saved-title">
+          <div class="saved-heading">
+            <div>
+              <p class="eyebrow">CAPTURAS TEMPORÁRIAS</p>
+              <h2 id="saved-title">SKUs guardados <span class="saved-count" id="saved-count">0</span></h2>
+              <p class="saved-help">Cada captura guarda os números exibidos agora. Você pode guardar o mesmo SKU mais de uma vez; a lista fica nesta página até ser fechada ou recarregada.</p>
+            </div>
+            <div class="saved-actions">
+              <button class="button button-quiet button-small" id="clear-saved" type="button">Limpar lista</button>
+              <button class="button button-secondary" id="export-saved" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 20h14"/></svg>
+                Finalizar e baixar planilha
+              </button>
+            </div>
+          </div>
+          <div class="saved-empty" id="saved-empty">Nenhum produto guardado ainda. Escolha um SKU e clique em <strong>Guardar este resumo</strong>.</div>
+          <div class="saved-table-wrap hidden" id="saved-table-wrap">
+            <table class="saved-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Guardado em</th>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Produto</th>
+                  <th scope="col">Unidades</th>
+                  <th scope="col">Venda bruta</th>
+                  <th scope="col">Lucro</th>
+                  <th scope="col">Margem</th>
+                  <th scope="col"><span class="visually-hidden">Ação</span></th>
+                </tr>
+              </thead>
+              <tbody id="saved-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel filter-panel" aria-labelledby="filters-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ENCONTRE O QUE PROCURA</p>
+              <h2 id="filters-title">Filtros</h2>
+            </div>
+            <button class="button button-quiet button-small" id="clear-filters" type="button">Limpar filtros</button>
+          </div>
+
+          <div class="filter-tools">
+            <label class="search-box" for="global-search">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input id="global-search" type="search" placeholder="Buscar em todas as colunas…" autocomplete="off">
+              <kbd>Ctrl K</kbd>
+            </label>
+            <form class="filter-builder" id="filter-form">
+              <label class="visually-hidden" for="filter-column">Coluna</label>
+              <select id="filter-column" aria-label="Coluna do filtro"></select>
+              <label class="visually-hidden" for="filter-operator">Condição</label>
+              <select id="filter-operator" aria-label="Condição do filtro"></select>
+              <div class="filter-value" id="filter-value"></div>
+              <button class="button button-secondary add-filter-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Adicionar filtro
+              </button>
+            </form>
+          </div>
+          <div class="active-filters" id="active-filters" aria-live="polite"></div>
+        </section>
+
+        <section class="panel data-panel" aria-labelledby="table-title">
+          <div class="table-heading">
+            <div>
+              <p class="eyebrow">RESULTADOS</p>
+              <h2 id="table-title">Dados do arquivo</h2>
+              <p class="table-subtitle" id="table-subtitle">—</p>
+            </div>
+            <div class="table-actions">
+              <button class="button button-secondary export-button" id="export-csv" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 20h14"/></svg>
+                Exportar CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="table-scroll" id="table-scroll">
+            <table id="data-table">
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+            <div class="no-results hidden" id="no-results">
+              <span aria-hidden="true">⌕</span>
+              <strong>Nenhum resultado encontrado</strong>
+              <p>Tente ajustar a busca ou remover algum filtro.</p>
+            </div>
+          </div>
+          <div class="table-footer">
+            <span id="page-summary">—</span>
+            <div class="pagination">
+              <label class="rows-select" for="page-size">
+                <span>Linhas</span>
+                <select id="page-size" aria-label="Linhas por página">
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+              <span class="page-number" id="page-number">1 / 1</span>
+              <button class="page-button" id="previous-page" type="button" aria-label="Página anterior">‹</button>
+              <button class="page-button" id="next-page" type="button" aria-label="Próxima página">›</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="notice hidden" id="notice" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="footer">
+      <span>Feito para deixar seus dados mais fáceis de entender.</span>
+      <span><span class="privacy-dot"></span> Privado por padrão</span>
+    </footer>
+  </div>
+</body>
+</html>
