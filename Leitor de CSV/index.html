@@ -19,9 +19,27 @@
         <span class="brand-divider"></span>
         <span class="brand-product">Painel de produtos</span>
       </a>
-      <div class="local-badge">
-        <span class="privacy-dot"></span>
-        Arquivo processado neste computador
+      <div class="topbar-actions">
+        <div class="local-badge">
+          <span class="privacy-dot"></span>
+          Arquivo processado neste computador
+        </div>
+        <div class="theme-menu">
+          <button class="theme-menu-button" id="theme-menu-button" type="button" aria-label="Escolher cor do tema" aria-expanded="false" aria-controls="theme-palette" title="Escolher cor do tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 0-3.6h-.8a1.8 1.8 0 0 1 0-3.6H16A5 5 0 0 0 21 8.8C21 5.6 17.1 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="10" r="1" fill="currentColor"/><circle cx="10" cy="6.8" r="1" fill="currentColor"/><circle cx="14.5" cy="6.8" r="1" fill="currentColor"/></svg>
+          </button>
+          <div class="theme-palette hidden" id="theme-palette" role="dialog" aria-label="Cores dos temas">
+            <div class="theme-palette-heading">
+              <strong>Cor do tema</strong>
+              <span>16 opções</span>
+            </div>
+            <div class="theme-options" id="theme-options"></div>
+          </div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </header>
 
@@ -80,8 +98,12 @@
             <p>Selecione um SKU para ver quantidade vendida, venda bruta e lucro.</p>
           </div>
           <div class="product-focus-controls">
-            <label for="product-select">Produto / SKU</label>
-            <select id="product-select" aria-label="Filtrar dashboard por produto ou SKU"></select>
+            <label for="product-search">Produto / SKU</label>
+            <div class="product-search-wrap">
+              <input id="product-search" type="search" placeholder="Pesquisar produto ou SKU…" autocomplete="off" aria-label="Pesquisar produto ou SKU" aria-expanded="false" aria-controls="product-results">
+              <div class="product-results hidden" id="product-results" role="listbox"></div>
+            </div>
+            <select id="product-select" class="visually-hidden" tabindex="-1" aria-hidden="true"></select>
             <button class="button button-primary" id="store-product" type="button">Guardar este resumo</button>
           </div>
           <p class="product-focus-status" id="product-focus-status" aria-live="polite"></p>
@@ -98,10 +120,17 @@
             </div>
             <div class="saved-actions">
               <button class="button button-quiet button-small" id="clear-saved" type="button">Limpar lista</button>
-              <button class="button button-secondary" id="export-saved" type="button" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 20h14"/></svg>
-                Finalizar e baixar planilha
-              </button>
+              <div class="saved-export-menu" id="saved-export-menu">
+                <button class="button button-secondary" id="export-saved" type="button" disabled aria-haspopup="menu" aria-expanded="false" aria-controls="saved-export-options">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 20h14"/></svg>
+                  Finalizar e baixar planilha
+                  <svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+                </button>
+                <div class="saved-export-options hidden" id="saved-export-options" role="menu" aria-label="Formato de exportação">
+                  <button type="button" role="menuitem" id="export-saved-csv">CSV (.csv)</button>
+                  <button type="button" role="menuitem" id="export-saved-xlsx">Excel (.xlsx)</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="saved-empty" id="saved-empty">Nenhum produto guardado ainda. Escolha um SKU e clique em <strong>Guardar este resumo</strong>.</div>
